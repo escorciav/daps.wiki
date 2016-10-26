@@ -6,6 +6,9 @@ If everything goes well, it will be ready a couple of weeks after the CVPR-2017 
 
 You can find scripts to compute both curves in this [IPython Notebook](https://gist.github.com/cabaf/9570df47f16ef7f79cb8cd8e3fa745d6).
 
+# Can you share the DAPs proposal results?
+You can download the DAPs proposal results [here](https://gist.githubusercontent.com/cabaf/73a3a01216379b95c310d4c9f9d817f0/raw/da4f9c90f9eb5a7b36c9dc504ddbad4ed752406a/thumos14_test_daps.csv).
+
 # Could we have access to the numbers reported in Figure 4?
 
 Please download the numbers from the following URLs: [Figure 4a](https://gist.githubusercontent.com/cabaf/ab38dc86c2b15ce69caf4e85486ab006/raw/4aff33fe5bb7c6e086cd30c247279183c4f52f68/average_recall.json)
