@@ -14,8 +14,8 @@ You can find scripts to compute both curves in this [IPython Notebook](https://g
 
 # Could we have access to the numbers reported in Figure 4?
 
-Please download the numbers from the following URLs: [Figure 4a](https://gist.githubusercontent.com/cabaf/ab38dc86c2b15ce69caf4e85486ab006/raw/4aff33fe5bb7c6e086cd30c247279183c4f52f68/average_recall.json)
-, [Figure 4b](https://gist.githubusercontent.com/cabaf/1f5c1a616d3a7c09862a8435d1cbf65f/raw/aef6789ea0841baa25870b0e8fe2446e45947d5c/recall_vs_tiou.json). Additionally, we shared an [IPython Notebook](https://gist.github.com/cabaf/30f7104743ff49af4cfc91e993a2c03b) where you can find hints on how to read and plot the data.
+Please download the numbers from the following URLs: [Figure 4a](https://gist.githubusercontent.com/cabaf/ab38dc86c2b15ce69caf4e85486ab006/raw/175a9cfb87029f23afcc4c17be5cb1d3328cafe7/average_recall.json)
+, [Figure 4b](https://gist.githubusercontent.com/cabaf/1f5c1a616d3a7c09862a8435d1cbf65f/raw/aa83f372daa0a087c13ac05a3ccd79ca3ca3ba8c/recall_vs_tiou.json). Additionally, we shared an [IPython Notebook](https://gist.github.com/cabaf/30f7104743ff49af4cfc91e993a2c03b) where you can find hints on how to read and plot the data.
 
 # Could we have access to the numbers reported in Figure 5?
 
