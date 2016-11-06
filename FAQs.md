@@ -10,7 +10,7 @@ You can find scripts to compute both curves in this [IPython Notebook](https://g
 
 - DAPs proposal results in THUMOS14 test set with annotations [here](https://gist.githubusercontent.com/cabaf/73a3a01216379b95c310d4c9f9d817f0/raw/da4f9c90f9eb5a7b36c9dc504ddbad4ed752406a/thumos14_test_daps.csv).
 
-- DAPs proposal results in ActivityNet v1.2 validation set [here]().
+- DAPs proposal results in ActivityNet v1.2 validation set [here](https://gist.github.com/escorciav/fd7690fcfd0653f2abde1f5ae8f039ae).
 
 # Could we have access to the numbers reported in Figure 4?
 
@@ -19,7 +19,7 @@ Please download the numbers from the following URLs: [Figure 4a](https://gist.gi
 
 # Could we have access to the numbers reported in Figure 5?
 
-Sure, download it from [here](). If you want to keep the same colors and style, check out this [notebook]().
+Sure, download it from [here](https://gist.githubusercontent.com/escorciav/01023823ac0c9a8a076e95f10cabd2a3/raw/673da757c560ef47a30651f3941d2dc705c75171/fig5_daps_paper_eccv2016.json). If you want to keep the same colors and style, check out this [notebook](https://gist.github.com/escorciav/77d879b2f5be05bedc7877c0c92763dd).
 
 # Can you give me more details about the subsets in Figure 5?
 
