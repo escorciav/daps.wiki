@@ -10,7 +10,7 @@ The correct figures of recall analysis appear below.
 DAPs network does not outperform SCNN-proposal network regarding *average recall vs. number of proposals* or *recall vs. tIoU thresholds* for all the points in these curves. It is worth to mention that our approach offers a good trade-off concerning efficiency and efficacy for the task of temporal proposal generation.
 Our approach provides a computationally efficient way to extract temporal proposals (~2x faster in practice) and achieves competitive *average recall* compared to SCNN-proposal network. Efficiency is a consequence of not exhaustively exploring multiple temporal scales of action durations.
 
-![figure-4](https://drive.google.com/file/d/0B0ZXjo_p8lHBVHJZRWxVdGU3VEk/view?usp=sharing)
+![figure-4](https://gist.githubusercontent.com/escorciav/e7f93678fe515f2e7e9d221196750a60/raw/4abd8fb1d7b3159118a372eda22d6955268afd18/fig4-paper-daps-eccv16.png)
 
 For those interested in the latest version of these figures, please download the files pointed [here](https://github.com/escorciav/daps/wiki/FAQs#could-we-have-access-to-the-numbers-reported-in-figure-4).
 
