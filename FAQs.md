@@ -7,12 +7,19 @@ If everything goes well, it will be ready a couple of weeks after the CVPR-2017 
 You can find scripts to compute both curves in this [IPython Notebook](https://gist.github.com/cabaf/9570df47f16ef7f79cb8cd8e3fa745d6).
 
 # Can you share the DAPs proposal results?
-You can download the DAPs proposal results [here](https://gist.githubusercontent.com/cabaf/73a3a01216379b95c310d4c9f9d817f0/raw/da4f9c90f9eb5a7b36c9dc504ddbad4ed752406a/thumos14_test_daps.csv).
+
+- DAPs proposal results in THUMOS14 test set with annotations [here](https://gist.githubusercontent.com/cabaf/73a3a01216379b95c310d4c9f9d817f0/raw/da4f9c90f9eb5a7b36c9dc504ddbad4ed752406a/thumos14_test_daps.csv).
+
+- DAPs proposal results in ActivityNet v1.2 validation set [here]().
 
 # Could we have access to the numbers reported in Figure 4?
 
 Please download the numbers from the following URLs: [Figure 4a](https://gist.githubusercontent.com/cabaf/ab38dc86c2b15ce69caf4e85486ab006/raw/4aff33fe5bb7c6e086cd30c247279183c4f52f68/average_recall.json)
 , [Figure 4b](https://gist.githubusercontent.com/cabaf/1f5c1a616d3a7c09862a8435d1cbf65f/raw/aef6789ea0841baa25870b0e8fe2446e45947d5c/recall_vs_tiou.json). Additionally, we shared an [IPython Notebook](https://gist.github.com/cabaf/30f7104743ff49af4cfc91e993a2c03b) where you can find hints on how to read and plot the data.
+
+# Could we have access to the numbers reported in Figure 5?
+
+Sure, download it from [here](). If you want to keep the same colors and style, check out this [notebook]().
 
 # Can you give me more details about the subsets in Figure 5?
 
@@ -28,8 +35,38 @@ Figure 5 compares the Average Recall in two different datasets ActivityNet versi
 
 Notes
 
-1. The last two subsets are disjoint i.e. (a) All the action labels associated with instances appearing in videos from *ActivityNet <= 1024 frames* do **not** match any action label in THUMOS-14; (b) annotations in videos of *ActivityNet \cap THUMOS-14* may span more than 1024 frames.
+1. The last two subsets are disjoint i.e. action labels associated with instances appearing in videos from *ActivityNet <= 1024 frames* do **not** match any action label in THUMOS-14.
 
 2. Figure 5 shows the performance of a model trained using the videos in the validation set of THUMOS14.
+
+The following python script saves the subsets of ActivityNet on disk as CSV files. Make sure to have *pandas* and *requests* to execute it.
+
+```python
+import pandas as pd
+import requests
+
+# Retrieve ActivityNet v1.2 annotations := ground-truth
+ground_truth_url = ('https://gist.githubusercontent.com/escorciav/'
+                    'f21e798a9bab759b583864c8994ec63f/raw/'
+                    '45682887f395dcf6c80fd6608404fc78ce12b75b/'
+                    'activitynet_v1-2_val_groundtruth.csv')
+s = requests.get(ground_truth_url).content
+ground_truth = pd.read_csv(io.StringIO(s.decode('utf-8')), sep=' ')
+
+# Define a couple of constants
+ANET_OVERLAP_THUMOS14 = [159, 82, 233, 224, 195, 116, 80, 106, 169]
+MAX_DURATION = 1024
+
+# Get subsets
+idx_similar_length = (ground_truth['f-end'] - ground_truth['f-init']) <= MAX_DURATION
+idx_overlapped = ground_truth['label-idx'].isin(ANET_OVERLAP_THUMOS14)
+df_similar_length = ground_truth.loc[idx_similar_length & (~idx_overlapped), :]
+df_overlapp_thumos14 = ground_truth.loc[idx_similar_length & idx_overlapped, :]
+
+# Dump subset into disk as CSV
+for i, j in [(df_similar_length, 'subset_similar_length.csv'),
+             (df_overlapp_thumos14, 'subset_overlap_thumos14.csv')]:
+    i.to_csv(j, index=None, sep=' ')
+```
 
 P.D. sorry but Github-flavored Markdown does not render latex.
