@@ -70,3 +70,42 @@ for i, j in [(df_similar_length, 'subset_similar_length.csv'),
 ```
 
 P.D. sorry but Github-flavored Markdown does not render latex.
+
+# C3D for all the frames, are you kidding me?
+
+Sorry, we understand that it sounds like an overkilling requirement. Therefore, we design our [visual encoder interface]() in a way that can deal with that. Play around with the parameters and save your HDF5 using NaNs in the locations where you don't have C3D features :wink:
+
+> What about the size of the file? It's a waste of space in my disk to store that!
+
+I don't think so. At least, Enabling [compression flags](http://docs.h5py.org/en/latest/high/dataset.html#filter-pipeline) and [chunked storage](http://docs.h5py.org/en/latest/high/dataset.html#chunked-storage) when you create the HDF5-dataset should help you.
+
+# Weird unexpected differences with different Lasagne/Theano versions
+
+I tried our models (weights, bias, etc.) with the stable version of Lasagne (0.1) using Theano 0.8.2 and I got different results.
+
+Ensure that you are using the same environment or package-version of our [software stack](https://github.com/escorciav/daps/environment_x64.yml).
+
+We are talking with lasagne-developers to [find a solution for this](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/lasagne-users/Iz_weMNiKes/Og4JJC2XBAAJ). Feel free to help us.
+
+# Cherry pick for lazy bash users
+
+Do you want all the proposals of a bunch of video?
+
+Create a CSV-file with the video-name and do something like:
+
+```bash
+for i in {2..215}; do
+  video_name=$(sed -n $i"p" [your CSV file])
+  generate_proposals.py -iv $video_name -ic3d [HDF5 file with C3D] -imd [NPZ file with DAPs model];
+done
+```
+
+Do you want to use the ipython notebook above and you have a bunch of CSV-files?
+
+```bash
+touch all_results
+for i in *.csv; do
+  sed -n "2,$(wc -l $i | awk '{print $1}')p" $i >> all_results
+done
+mv all_results all_results.csv
+```
