@@ -1,6 +1,37 @@
 # When do you plan to submit the code?
 
-If everything goes well, it will be ready a couple of weeks after the CVPR-2017 deadline. More specifically, around the last week of November 2016. We need a little bit of time to clean our code and make it readable instead of torturing you.
+It's there!!!
+
+We haven't released the training code yet, but we will do that once we ran a functional test.
+
+# C3D for all the frames, are you kidding me?
+
+Our [generate_proposals.py](https://github.com/escorciav/daps/blob/master/tools/generate_proposals.py) explicitly says that it needs an HDF5-file with certain specs.
+It sounds like an overkilling requirement **but** take a look of our [visual encoder interface](https://github.com/escorciav/daps/blob/master/daps/visual_encoder.py#L7) before get sad/mad :smile:.
+
+The visual encoder interface was designed to deal with different striding and sampling schemes. Therefore, I have two solutions for you:
+
+1. Are you an easy-going person? Here you go:
+
+  - Get C3D features every 8 frames and uses NaNs for the other frames.
+
+  - Save the HDF5-file enabling [compression flags](http://docs.h5py.org/en/latest/high/dataset.html#filter-pipeline) and [chunked storage](http://docs.h5py.org/en/latest/high/dataset.html#chunked-storage) so you won't waste space.
+
+  - Run our demo program as it is.
+
+2. Do you like principled solutions?
+
+  - Change the `f_stride` of the visual encoder accordingly to your desired sampling scheme.
+
+  - Make sure that the `duration` used to [request features](https://github.com/escorciav/daps/blob/master/daps/visual_encoder.py#L105) is setup accordingly to your sampling scheme.
+
+# Weird unexpected differences with different Lasagne/Theano versions
+
+I tried our [best performing model](https://github.com/escorciav/daps/tree/master/data/models#t512k64-thumos14) with the stable version of Lasagne (0.1) using Theano 0.8.2 and I got different results.
+
+Ensure that you are using the same environment or package-version of our [software stack](https://github.com/escorciav/daps/environment_x64.yml).
+
+We are talking with lasagne-developers to [find a solution for this](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/lasagne-users/Iz_weMNiKes/Og4JJC2XBAAJ). Feel free to help us.
 
 # Could you share with us the evaluation script used to obtain the Average Recall curve, and Recall vs. tIoU curve?
 
@@ -70,22 +101,6 @@ for i, j in [(df_similar_length, 'subset_similar_length.csv'),
 ```
 
 P.D. sorry but Github-flavored Markdown does not render latex.
-
-# C3D for all the frames, are you kidding me?
-
-Sorry, we understand that it sounds like an overkilling requirement. Therefore, we design our [visual encoder interface]() in a way that can deal with that. Play around with the parameters and save your HDF5 using NaNs in the locations where you don't have C3D features :wink:
-
-> What about the size of the file? It's a waste of space in my disk to store that!
-
-I don't think so. At least, Enabling [compression flags](http://docs.h5py.org/en/latest/high/dataset.html#filter-pipeline) and [chunked storage](http://docs.h5py.org/en/latest/high/dataset.html#chunked-storage) when you create the HDF5-dataset should help you.
-
-# Weird unexpected differences with different Lasagne/Theano versions
-
-I tried our models (weights, bias, etc.) with the stable version of Lasagne (0.1) using Theano 0.8.2 and I got different results.
-
-Ensure that you are using the same environment or package-version of our [software stack](https://github.com/escorciav/daps/environment_x64.yml).
-
-We are talking with lasagne-developers to [find a solution for this](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/lasagne-users/Iz_weMNiKes/Og4JJC2XBAAJ). Feel free to help us.
 
 # Cherry pick for lazy bash users
 
