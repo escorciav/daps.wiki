@@ -6,14 +6,14 @@ We haven't released the training code yet, but we will do that once we ran a fun
 
 # C3D for all the frames, are you kidding me?
 
-Our [generate_proposals.py](https://github.com/escorciav/daps/blob/master/tools/generate_proposals.py) explicitly says that it needs an HDF5-file with certain specs.
+Our program [generate_proposals.py](https://github.com/escorciav/daps/blob/master/tools/generate_proposals.py) explicitly says that an HDF5-file with C3D features for all the frames in the video is needed to run successfully.
 It sounds like an overkilling requirement **but** take a look of our [visual encoder interface](https://github.com/escorciav/daps/blob/master/daps/visual_encoder.py#L7) before get sad/mad :smile:.
 
-The visual encoder interface was designed to deal with different striding and sampling schemes. Therefore, I have two solutions for you:
+The visual encoder interface was designed to deal with different striding and sampling schemes. Therefore, we have two solutions for you:
 
 1. Are you an easy-going person? Here you go:
 
-  - Get C3D features every 8 frames and uses NaNs for the other frames.
+  - Get C3D features every eight frames and uses NaNs for the other frames.
 
   - Save the HDF5-file enabling [compression flags](http://docs.h5py.org/en/latest/high/dataset.html#filter-pipeline) and [chunked storage](http://docs.h5py.org/en/latest/high/dataset.html#chunked-storage) so you won't waste space.
 
@@ -27,11 +27,11 @@ The visual encoder interface was designed to deal with different striding and sa
 
 # Weird unexpected differences with different Lasagne/Theano versions
 
-I tried our [best performing model](https://github.com/escorciav/daps/tree/master/data/models#t512k64-thumos14) with the stable version of Lasagne (0.1) using Theano 0.8.2 and I got different results.
+I tried our [best model](https://github.com/escorciav/daps/tree/master/data/models#t512k64-thumos14) with the stable version of Lasagne (0.1) using Theano 0.8.2, and I got different results.
 
-Ensure that you are using the same environment or package-version of our [software stack](https://github.com/escorciav/daps/environment_x64.yml).
+Ensure that you are using the same environment of our [software stack](https://github.com/escorciav/daps/environment_x64.yml) and you did something similar to the installation steps described [here](https://github.com/escorciav/daps/blob/master/install.sh). Especially, [the steps](https://github.com/escorciav/daps/blob/master/install.sh#L38-L39) involving `pip`.
 
-We are talking with lasagne-developers to [find a solution for this](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/lasagne-users/Iz_weMNiKes/Og4JJC2XBAAJ). Feel free to help us.
+You can find an explanation for this behavior [here](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/lasagne-users/Iz_weMNiKes/Og4JJC2XBAAJ).
 
 # Could you share with us the evaluation script used to obtain the Average Recall curve, and Recall vs. tIoU curve?
 
@@ -104,7 +104,7 @@ P.D. sorry but Github-flavored Markdown does not render latex.
 
 # Cherry pick for lazy bash users
 
-Do you want all the proposals of a bunch of video?
+Do you want all the proposals of a bunch of videos?
 
 Create a CSV-file with the video-name and do something like:
 
