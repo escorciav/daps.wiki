@@ -19,7 +19,7 @@ The visual encoder interface was designed to deal with different striding and sa
 
   - Run our demo program as it is.
 
-Take a look of the `c3d_features` dataset of the `video_test_0000541` group in the [sample HDF5-file](https://github.com/escorciav/daps/tree/master/data/samples#c3d_after_pcahdf5). You will find a lot of `NaN` values, but it does not break the code :wink:.
+  Take a look of the `c3d_features` dataset of the `video_test_0000541` group in the [sample HDF5-file](https://github.com/escorciav/daps/tree/master/data/samples#c3d_after_pcahdf5). You will find a lot of `NaN` values, but it does not break the code :wink:.
 
 2. Do you like principled solutions?
 
