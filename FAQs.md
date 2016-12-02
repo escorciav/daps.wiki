@@ -2,7 +2,7 @@
 
 It's there!!!
 
-We haven't released the training code yet, but we will do that once we ran a functional test.
+We haven't released the training code yet, but we will do that once we run a functional test.
 
 # C3D for all the frames, are you kidding me?
 
@@ -18,6 +18,8 @@ The visual encoder interface was designed to deal with different striding and sa
   - Save the HDF5-file enabling [compression flags](http://docs.h5py.org/en/latest/high/dataset.html#filter-pipeline) and [chunked storage](http://docs.h5py.org/en/latest/high/dataset.html#chunked-storage) so you won't waste space.
 
   - Run our demo program as it is.
+
+Take a look of the `c3d_features` dataset of the `video_test_0000541` group in the [sample HDF5-file](https://github.com/escorciav/daps/tree/master/data/samples#c3d_after_pcahdf5). You will find a lot of `NaN` values, but it does not break the code :wink:.
 
 2. Do you like principled solutions?
 
