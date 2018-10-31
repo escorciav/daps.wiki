@@ -75,6 +75,7 @@ Notes
 The following python script saves the subsets of ActivityNet on disk as CSV files. Make sure to have *pandas* and *requests* to execute it.
 
 ```python
+import io
 import pandas as pd
 import requests
 
